@@ -47,3 +47,11 @@ O backend utiliza a porta 3000.
 
 Endereço da API:
 http://localhost:3000/projetos
+
+## Capturas de tela
+
+### Modo Claro
+![DevFlow - Modo Claro](captura_de_tela/modo-claro.png)
+
+### Modo Escuro
+![DevFlow - Modo Escuro](captura_de_tela/modo-escuro.png)
