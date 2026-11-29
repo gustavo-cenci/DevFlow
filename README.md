@@ -5,6 +5,7 @@ Sistema de gerenciamento de projetos e produtividade.
 ## Desenvolvedor
 - Nome: Gustavo Cenci
 - Curso: Técnico em Desenvolvimento de Sistemas
+- Turma: ADS 2026
 - Instituição: SENAI
 
 ## Tecnologias utilizadas
@@ -23,14 +24,26 @@ Sistema de gerenciamento de projetos e produtividade.
 - Indicador de força da senha
 - Modo claro e escuro
 - Cronômetro Pomodoro
+- Barra visual de força da senha
 
 ## Como executar
 
-1. Importe o arquivo database.sql no MySQL Workbench.
-2. Abra a pasta backend no terminal.
-3. Execute npm install.
-4. Execute node server.js.
-5. Abra o frontend/index.html no navegador.
+### 1. Configurar o banco de dados
+1. Abra o MySQL Workbench.
+2. Conecte-se ao servidor MySQL.
+3. Abra o arquivo `database.sql`.
+4. Execute o script para criar o banco de dados e a tabela `projetos`.
+
+### 2. Executar o backend
+1. Abra o terminal.
+2. Acesse a pasta `backend`.
+3. Execute `npm install` para instalar as dependências.
+4. Execute `node server.js` para iniciar o servidor.
+
+### 3. Abrir o frontend
+1. Abra a pasta `frontend`.
+2. Execute o arquivo `index.html` no navegador.
+3. O sistema estará disponível para utilização.
 
 ## Rotas da API
 

@@ -30,7 +30,7 @@
                 <label for="descricao">Descrição:</label>
                 <textarea id="descricao"></textarea>
 
-                <p id="contadorDescricao">0/140 Caracteres</p>
+                <p id="contadorDescricao">Restam 140 Caracteres</p>
 
                 <label for="orcamento">Orçamento:</label>
                 <input type="number" id="orcamento" required>
@@ -41,7 +41,11 @@
                     <button type="button" id="btnMostrarSenha" aria-label="Mostrar Senha" title="Mostrar Senha">👁</button>
                 </div>
 
-                <p id="forcaSenha"></p>
+                <div id="forcaSenha" class="medidor-forca">
+                    <div id="barraForca"></div>
+                </div>
+
+                <p id="textoForcaSenha"></p>
 
                 <button type="submit" id="btnSalvar">Salvar Projeto</button>
             </form>

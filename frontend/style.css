@@ -149,18 +149,6 @@ body.modo-escuro td{
         min-width: 650px;
     }
 }
-#forcaSenha{
-    font-weight: bold;
-}
-#forcaSenha.fraca{
-    color: #ef4444;
-}
-#forcaSenha.media{
-    color: #eab308;
-}
-#forcaSenha.forte{
-    color: #22c55e;
-}
 .campo-senha{
     position:  relative;
     display: flex;
@@ -194,4 +182,30 @@ body.modo-escuro .campo-senha button{
     border-radius: 5px;
     background-color: #fff3cd;
     color: #856404;
+}
+.medidor-forca {
+    width: 100%;
+    height: 10px;
+    background-color: #ddd;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+#barraForca{
+    width: 0%;
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.3s ease;
+}
+#barraForca.fraca{
+    width: 33%;
+    background-color: #e74c3c;
+}
+#barraForca.media{
+    width: 66%;
+    background-color: #f1c40f;
+}
+#barraForca.forte{
+    width: 100%;
+    background-color: #2ecc71;
 }

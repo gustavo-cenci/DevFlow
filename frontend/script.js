@@ -43,8 +43,8 @@ async function carregarProjetos(){
                 <td>${projeto.descricao}</td>
                 <td>${projeto.orcamento}</td>
                 <td>
-                    <button onclick="editarProjeto(${projeto.id})">Editar</button>
-                    <button onclick="excluirProjeto(${projeto.id})">Excluir</button>
+                    <button class="btn-editar" data-id="${projeto.id}">Editar</button>
+                    <button class="btn-excluir" data-id="${projeto.id}">Excluir</button>
                 </td>
             `;
             listaProjetos.appendChild(linha);
@@ -55,6 +55,17 @@ async function carregarProjetos(){
         alert('Não foi possível carregar os projetos.');
     }
 };
+
+listaProjetos.addEventListener('click', (evento) => {
+    const id = evento.target.dataset.id;
+
+    if(evento.target.classList.contains('btn-editar')){
+        editarProjeto(Number(id));
+    }
+    if(evento.target.classList.contains('btn-excluir')){
+        excluirProjeto(Number(id));
+    }
+});
 
 async function editarProjeto(id){
     try{
@@ -189,31 +200,30 @@ const contadorDescricao = document.querySelector('#contadorDescricao');
 const btnSalvar = document.querySelector('#btnSalvar');
 
 descricao.addEventListener('input', () => {
-    const quantidade = descricao.value.length;
-    contadorDescricao.textContent = `${quantidade}/140 Caracteres`;
+    const quantidadeRestante = 140 - descricao.value.length;
+    contadorDescricao.textContent = `Restam ${quantidadeRestante} Caracteres`;
     atualizarBotaoSalvar();
 });
 
-const forcaSenha = document.querySelector('#forcaSenha');
+const barraForca = document.querySelector('#barraForca');
+const textoForcaSenha = document.querySelector('#textoForcaSenha');
 
-chaveAcesso.addEventListener('input', () =>{
+chaveAcesso.addEventListener('input', () => {
     const senha = chaveAcesso.value;
-    forcaSenha.classList.remove('fraca', 'media', 'forte');
+
+    barraForca.classList.remove('fraca', 'media', 'forte');
 
     if(senha.length >= 12){
-        forcaSenha.textContent = "Força: Forte";
-        forcaSenha.classList.add('forte');
-    }
-    else if(senha.length >= 8){
-        forcaSenha.textContent = "Força: Média";
-        forcaSenha.classList.add('media');
-    }
-    else if(senha.length >= 4){
-        forcaSenha.textContent = "Força: Fraca";
-        forcaSenha.classList.add('fraca');
-    }
-    else{
-        forcaSenha.textContent = '';
+        textoForcaSenha.textContent = 'Força: Forte';
+        barraForca.classList.add('forte');
+    }else if(senha.length >= 8){
+        textoForcaSenha.textContent = 'Força: Média';
+        barraForca.classList.add('media');
+    }else if(senha.length >= 4){
+        textoForcaSenha.textContent = 'Força: Fraca';
+        barraForca.classList.add('fraca');
+    }else{
+        textoForcaSenha.textContent = '';
     }
 });
 
