@@ -1,0 +1,197 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    font-family: Arial, sans-serif;
+    background-color: #f1f5f9;
+    color: #1e293b;
+    padding: 20px;
+    transition: 0.3s;
+}
+header{
+    background-color: #1e293b;
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 25px;
+}
+header h1{
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+header p{
+    color: #cbd5e1;
+}
+main{
+    max-width: 1100px;
+    margin: auto;
+}
+section{
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+}
+section h2{
+    margin-bottom: 20px;
+    color: #2563eb;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+label{
+    font-weight: bold;
+}
+input, textarea{
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+    width: 100%;
+}
+textarea{
+    resize: vertical;
+    min-height: 90px;
+}
+button{
+    padding: 11px 16px;
+    border: none;
+    border-radius: 7px;
+    background-color: #2563eb;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 5px;
+}
+button:hover{
+    background-color: #1d4ed8;
+    transform: translateY(-2px);
+}
+button:disabled{
+    background-color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+}
+table{
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+th, td{
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #e2e8f0;
+}
+th{
+    background-color: #eff6ff;
+    color: #1e40af;
+}
+#barraOrcamento{
+    width: 100%;
+    height: 15px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 15px;
+}
+#progressoOrcamento{
+    width: 0%;
+    height: 100%;
+    background-color: #22c55e;
+    transition: width 0.3s;
+}
+#tempoPomodoro{
+    font-size: 42px;
+    margin: 15px 0;
+}
+#btnMostrarSenha{
+    width: fix-content;
+    align-self: flex-start;
+}
+#btnTema{
+    margin-top: 10px;
+}
+body.modo-escuro{
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+body.modo-escuro section{
+    background-color: #1e293b;
+}
+body.modo-escuro input, body.modo-escuro textarea{
+    background-color: #334155;
+    color: white;
+    border-color: #475569;
+}
+body.modo-escuro th{
+    background-color: #334155;
+    color: #bfdbfe;
+}
+body.modo-escuro td{
+    border-color: #475569;
+}
+@media (max-width: 700px){
+    body{
+        padding: 10px;
+    }
+    section{
+        padding: 15px;
+        overflow-x: auto;
+    }
+    table{
+        min-width: 650px;
+    }
+}
+#forcaSenha{
+    font-weight: bold;
+}
+#forcaSenha.fraca{
+    color: #ef4444;
+}
+#forcaSenha.media{
+    color: #eab308;
+}
+#forcaSenha.forte{
+    color: #22c55e;
+}
+.campo-senha{
+    position:  relative;
+    display: flex;
+    align-items: center;
+}
+.campo-senha input{
+    width: 100%;
+    padding-right: 45px;
+}
+.campo-senha button{
+    position: absolute;
+    right: 10px;
+    background: transparent;
+    border: none;
+    width: auto;
+    padding: 5px;
+    cursor: pointer;
+    font-size: 18px;
+    color: #333;
+}
+body.modo-escuro .campo-senha button{
+    color: #fff;
+}
+#avisoOrcamento{
+    display: none;
+}
+#avisoOrcamento.visivel{
+    display: block;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 5px;
+    background-color: #fff3cd;
+    color: #856404;
+}
